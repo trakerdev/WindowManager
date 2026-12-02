@@ -12,7 +12,7 @@ Desarrollado por **[Traker (`@trakerdev`)](https://trakerdev.github.io/)**.
 ![Captura Debian WhiteSur Fluxbox](screenshot_deb.png)
 
 ### Termux Android (`setup_termux_whitesur.sh`)
-![Captura Termux WhiteSur Fluxbox](screenchot_termux.png)
+![Captura Termux WhiteSur Fluxbox](screenshot_termux.png)
 
 ---
 
