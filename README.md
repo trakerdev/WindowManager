@@ -2,7 +2,7 @@
 
 Instaladores automatizados e idempotentes que transforman **Fluxbox** en un entorno gráfico ligero, oscuro y moderno inspirado en **WhiteSur Dark (macOS / Pantheon)**, optimizado para escritorios remotos de baja latencia (**xRDP** / **TigerVNC**) en placas ARM64 (como **NanoPi NEO3**, Raspberry Pi) y dispositivos Android con **Termux**.
 
-Desarrollado por **[Traker (`@trakerdev`)](https://trakerdev.github.io/)**.
+**[(`@trakerdev`)](https://trakerdev.github.io/)**.
 
 ---
 
