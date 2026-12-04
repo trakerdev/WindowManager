@@ -2,7 +2,7 @@
 
 Instaladores automatizados e idempotentes que transforman **Fluxbox** en un entorno gráfico ligero, oscuro y moderno inspirado en **WhiteSur Dark (macOS / Pantheon)**, optimizado para escritorios remotos de baja latencia (**xRDP** / **TigerVNC**) en placas ARM64 (como **NanoPi NEO3**, Raspberry Pi) y dispositivos Android con **Termux**.
 
-**[(`@trakerdev`)](https://trakerdev.github.io/)**.
+Desarrollado por **[Traker (`@trakerdev`)](https://trakerdev.github.io/)**.
 
 ---
 
@@ -12,17 +12,17 @@ Instaladores automatizados e idempotentes que transforman **Fluxbox** en un ento
 ![Captura Debian WhiteSur Fluxbox](screenshot_deb.png)
 
 ### Termux Android (`setup_termux_whitesur.sh`)
-![Captura Termux WhiteSur Fluxbox](screenshot_termux.png)
+![Captura Termux WhiteSur Fluxbox](screenchot_termux.png)
 
 ---
 
 ## Características principales
 
-* **Estética WhiteSur Dark nativa:** Barra superior oscura (`#1c1c1e`) estilo macOS/Wingpanel con acceso **Aplicaciones** a la izquierda, reloj centrado y bandeja del sistema a la derecha.
+* **Estética WhiteSur Dark nativa:** Barra superior oscura (`#1c1c1e`) estilo macOS/Wingpanel con acceso **Aplicaciones** a la izquierda, reloj centrado, métricas del sistema en vivo (`CPU`, `RAM`, `°C`) y bandeja del sistema a la derecha.
 * **Botones de ventana circulares XPM (24×24 px):** Botones tipo semáforo (`Minimizar`, `Maximizar`, `Cerrar`) agrupados a la derecha sin repetición de mosaico ni fondos negros en sesiones sin compositor 3D.
+* **Dock inferior centrado con Tint2 (`LST`):** Muestra aplicaciones ancladas + separador + ventanas abiertas y minimizadas; tanto la barra superior como el dock pasan detrás de las ventanas al maximizar (`layer = bottom`).
 * **Tema GTK e iconos oficiales:** Descarga e instala automáticamente [WhiteSur-gtk-theme](https://github.com/vinceliuice/WhiteSur-gtk-theme) y [WhiteSur-icon-theme](https://github.com/vinceliuice/WhiteSur-icon-theme).
 * **Lanzador rápido Rofi estilo Slingshot:** Cuadrícula oscura de aplicaciones (`4x3`) con búsqueda instantánea (`Super`, `Alt + Espacio` o clic en **Aplicaciones**).
-* **Dock inferior centrado con Tint2:** Unificado tanto en Debian (xRDP) como en Termux, evitando dependencias de composición 3D y garantizando estabilidad en sesiones remotas.
 * **Fondo de pantalla automático:** Descarga e instala `wallpaper.jpg` directamente desde este repositorio en `~/.fluxbox/backgrounds/wallpaper.jpg` y lo aplica con `feh`.
 * **Terminal estilizada:** `xfce4-terminal` preconfigurada con tipografía **Fira Code** y paleta oscura WhiteSur.
 * **Optimización remota:** Ajustes de compresión, `tcp_nodelay` y caché de bitmaps en `/etc/xrdp/xrdp.ini`, además de detección automática de IP local y **Tailscale VPN**.
@@ -118,7 +118,7 @@ pkg uninstall -y fluxbox tigervnc termux-x11-nightly tint2 rofi feh pcmanfm xfce
 * **[xRDP](https://github.com/neutrinolabs/xrdp)** & **[TigerVNC](https://tigervnc.org/)** — Servidores de escritorio remoto.
 * **[Termux:X11](https://github.com/termux/termux-x11)** — Servidor gráfico X11 nativo para Android.
 * **[WhiteSur GTK Theme & Icon Theme](https://github.com/vinceliuice/WhiteSur-gtk-theme)** — Diseño visual e iconografía por *vinceliuice*.
-* **[Tint2](https://gitlab.com/o9000/tint2)** — Dock inferior ligero compatible sin compositor.
+* **[Tint2](https://gitlab.com/o9000/tint2)** — Dock inferior ligero con ventanas abiertas y métricas en vivo sin compositor.
 * **[Rofi](https://github.com/davatorium/rofi)** — Lanzador de aplicaciones por *Dave Davenport*.
 * **[Feh](https://feh.finalrewind.org/)** — Visor y gestor ligero de fondos de pantalla para X11.
 * **[XFCE4 Terminal](https://docs.xfce.org/apps/terminal/start)**, **[PCManFM](https://wiki.lxde.org/en/PCManFM)**, **[LXTask](https://wiki.lxde.org/en/LXTask)** & **[Psensor](https://wpitchoune.net/psensor/)** — Utilidades ligeras de escritorio y monitoreo.

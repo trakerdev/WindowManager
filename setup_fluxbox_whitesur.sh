@@ -28,7 +28,7 @@ echo -e "${BOLD}  Componentes y créditos de software incluido:${NC}"
 echo -e "   • ${BLUE}Fluxbox${NC}              - Gestor de ventanas ultraligero (fluxbox.org)"
 echo -e "   • ${BLUE}xRDP${NC}                 - Servidor de escritorio remoto RDP (neutrinolabs)"
 echo -e "   • ${BLUE}WhiteSur GTK & Icons${NC} - Tema e iconos estilo macOS por vinceliuice"
-echo -e "   • ${BLUE}Tint2 Dock${NC}           - Dock inferior limpio y ligero sin compositor (o9000)"
+echo -e "   • ${BLUE}Tint2 Dock & Stats${NC}   - Dock inferior con ventanas abiertas y stats en vivo"
 echo -e "   • ${BLUE}Rofi${NC}                 - Lanzador rápido de aplicaciones (Dave Davenport)"
 echo -e "   • ${BLUE}XFCE4 Terminal${NC}       - Emulador de terminal estilizado (XFCE Team)"
 echo -e "   • ${BLUE}PCManFM & LXTask${NC}     - Gestor de archivos y monitor de procesos (LXDE)"
@@ -407,6 +407,8 @@ set_init_key() {
 set_init_key "session.styleFile" "$HOME/.fluxbox/styles/WhiteSurDark/theme.cfg"
 set_init_key "session.screen0.toolbar.widthPercent" "100"
 set_init_key "session.screen0.toolbar.placement" "TopCenter"
+set_init_key "session.screen0.toolbar.layer" "Bottom"
+set_init_key "session.screen0.toolbar.maxOver" "true"
 set_init_key "session.screen0.toolbar.tools" "workspacename, iconbar, clock, iconbar, systemtray"
 set_init_key "session.screen0.iconbar.mode" "{static groups} (workspace=[current])"
 set_init_key "session.screen0.iconbar.usePixmap" "false"
@@ -463,6 +465,7 @@ cat << MENU > "$HOME/.fluxbox/menu"
       [separator]
       [submenu] (Sistema)
             [exec] (Monitor de procesos) {lxtask}
+            [exec] (Monitor Htop) {xfce4-terminal -e htop}
             [exec] (Apariencia GTK) {lxappearance}
             [reconfig] (Recargar configuración)
             [restart] (Reiniciar Fluxbox)
@@ -470,7 +473,7 @@ cat << MENU > "$HOME/.fluxbox/menu"
       [exit] (Cerrar sesión)
 [end]
 MENU
-echo -e "  ${GREEN}[OK]${NC} Barra superior, botones a la derecha y arrastre de ventanas configurados."
+echo -e "  ${GREEN}[OK]${NC} Barra superior arriba (TopCenter), detrás al maximizar y atajos listos."
 echo ""
 
 # -----------------------------------------------------------------
@@ -508,37 +511,56 @@ echo -e "  ${GREEN}[OK]${NC} Terminal configurada con tipografía Fira Code y te
 echo ""
 
 # -----------------------------------------------------------------
-# PASO 8: Configuración de Tint2 Dock, GTK y Psensor
+# PASO 8: Configuración de Tint2 Dock (con apps abiertas), Stats, GTK y Psensor
 # -----------------------------------------------------------------
-echo -e "${BOLD}[8/9] Configurando dock inferior Tint2, tema GTK y monitor Psensor...${NC}"
+echo -e "${BOLD}[8/9] Configurando dock inferior Tint2 (LST), stats superiores, GTK y Psensor...${NC}"
 mkdir -p "$HOME/.config/tint2"
 
+# Dock inferior centrado con apps ancladas (L) + separador (S) + ventanas abiertas (T)
 cat << 'TINT2' > "$HOME/.config/tint2/tint2rc"
-# Dock inferior redondeado estilo WhiteSur Dark (100% compatible con xRDP)
+# Fondo 1: Dock oscuro redondeado estilo WhiteSur Dark
 rounded = 12
 border_width = 1
 border_sides = TBLR
 background_color = #1c1c1e 92
 border_color = #3a3a3c 100
 
+# Fondo 2: Icono activo / hover
 rounded = 8
 border_width = 0
-background_color = #ffffff 18
+background_color = #ffffff 22
 border_color = #000000 0
 
-panel_items = L
+# Fondo 3: Ventana minimizada (indicador inferior azul)
+rounded = 8
+border_width = 1
+border_sides = B
+background_color = #ffffff 8
+border_color = #0a84ff 100
+
+# Panel inferior centrado: Anclados (L) + Separador (S) + Ventanas abiertas (T)
+panel_items = LST
 panel_size = 0 54
-panel_margin = 0 6
+panel_margin = 0 8
 panel_padding = 8 6 8
 panel_background_id = 1
 wm_menu = 0
 panel_dock = 1
 panel_position = bottom center horizontal
-panel_layer = top
+panel_layer = bottom
 panel_monitor = all
 strut_policy = none
 
-launcher_padding = 6 2 8
+# Separador sutil entre apps ancladas y ventanas abiertas
+separator = new
+separator_background_id = 0
+separator_color = #3a3a3c 100
+separator_style = line
+separator_size = 1
+separator_padding = 6 8
+
+# Lanzadores anclados
+launcher_padding = 4 2 6
 launcher_background_id = 0
 launcher_icon_background_id = 2
 launcher_icon_size = 38
@@ -547,7 +569,76 @@ launcher_icon_theme = WhiteSur
 launcher_item_app = /usr/share/applications/xfce4-terminal.desktop
 launcher_item_app = /usr/share/applications/pcmanfm.desktop
 launcher_item_app = /usr/share/applications/lxtask.desktop
+
+# Barra de ventanas abiertas y minimizadas (solo iconos)
+taskbar_mode = single_desktop
+taskbar_padding = 2 0 4
+taskbar_background_id = 0
+taskbar_active_background_id = 0
+task_icon = 1
+task_text = 0
+task_centered = 1
+task_maximum_size = 46 42
+task_padding = 4 2 4
+task_icon_asb = 100 0 0
+task_active_icon_asb = 100 0 0
+task_iconified_icon_asb = 65 0 0
+task_background_id = 0
+task_active_background_id = 2
+task_iconified_background_id = 3
+mouse_left = toggle_iconify
+mouse_middle = close
+mouse_right = shade
 TINT2
+
+# Script ligero de stats en vivo (CPU, RAM, Temperatura) para la barra superior
+cat << 'STATS_SH' > "$HOME/.fluxbox/sys_stats.sh"
+#!/usr/bin/env bash
+TEMP_RAW=$(cat /sys/class/thermal/thermal_zone0/temp 2>/dev/null || echo 0)
+TEMP=$((TEMP_RAW / 1000))
+MEM=$(free -m | awk '/Mem:/ {printf "%d/%dMB", $3, $2}')
+CPU=$(awk '{u=$2+$4; t=$2+$4+$5; if (NR==1){u1=u; t1=t;} else printf "%.0f%%", ($2+$4-u1)*100/(t-t1);}' <(grep 'cpu ' /proc/stat) <(sleep 0.3; grep 'cpu ' /proc/stat))
+if [ "$TEMP" -gt 0 ]; then
+  echo "CPU ${CPU} | RAM ${MEM} | ${TEMP}°C"
+else
+  echo "CPU ${CPU} | RAM ${MEM}"
+fi
+STATS_SH
+chmod +x "$HOME/.fluxbox/sys_stats.sh"
+
+# Mini-panel superior derecho transparente con métricas del sistema (detrás al maximizar)
+cat << 'STATS_RC' > "$HOME/.config/tint2/stats.tint2rc"
+rounded = 0
+border_width = 0
+background_color = #1c1c1e 0
+border_color = #000000 0
+
+panel_items = E
+panel_size = 250 28
+panel_margin = 34 0
+panel_padding = 4 0 4
+panel_background_id = 1
+wm_menu = 0
+panel_dock = 0
+panel_position = top right horizontal
+panel_layer = bottom
+panel_monitor = all
+strut_policy = none
+
+execp = new
+execp_command = ~/.fluxbox/sys_stats.sh
+execp_interval = 3
+execp_has_icon = 0
+execp_cache_icon = 0
+execp_continuous = 0
+execp_markup = 0
+execp_lclick_command = xfce4-terminal -e htop
+execp_font = Inter 9
+execp_font_color = #e5e5ea 100
+execp_padding = 4 0
+execp_background_id = 0
+execp_centered = 0
+STATS_RC
 
 mkdir -p "$HOME/.config/gtk-3.0"
 cat << 'GTK3' > "$HOME/.config/gtk-3.0/settings.ini"
@@ -574,7 +665,7 @@ cat << 'PSENSOR' > "$HOME/.psensor/psensor.cfg"
 hide_on_startup=1
 enable_systray=1
 PSENSOR
-echo -e "  ${GREEN}[OK]${NC} Dock Tint2, GTK WhiteSur-Dark y Psensor configurados."
+echo -e "  ${GREEN}[OK]${NC} Dock Tint2 con ventanas abiertas, stats en vivo, GTK y Psensor configurados."
 echo ""
 
 # -----------------------------------------------------------------
@@ -591,6 +682,7 @@ else
   fbsetroot -solid "#1e2736" &
 fi
 (sleep 1 && tint2) &
+(sleep 1 && tint2 -c "$HOME/.config/tint2/stats.tint2rc") &
 (sleep 2 && psensor) &
 exec fluxbox
 STARTUP
@@ -605,7 +697,7 @@ else
   echo -e "  ${YELLOW}[AVISO]${NC} Revisa el estado del servicio con: sudo systemctl status xrdp"
 fi
 
-killall -USR1 fluxbox 2>/dev/null || true
+killall -USR2 fluxbox 2>/dev/null || true
 
 LOCAL_IP=$(hostname -I | tr " " "\n" | grep -E "^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[0-1])\.)" | head -n 1)
 TAILSCALE_IP=$(command -v tailscale >/dev/null 2>&1 && tailscale ip -4 2>/dev/null || echo "")

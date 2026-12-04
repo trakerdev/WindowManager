@@ -27,7 +27,7 @@ echo -e "   • ${BLUE}Termux X11 Repo${NC}      - Entorno gráfico X11 nativo p
 echo -e "   • ${BLUE}Fluxbox${NC}              - Gestor de ventanas ultraligero (fluxbox.org)"
 echo -e "   • ${BLUE}TigerVNC & Termux:X11${NC}- Servidores de pantalla local y remota"
 echo -e "   • ${BLUE}WhiteSur GTK & Icons${NC} - Tema e iconos estilo macOS por vinceliuice"
-echo -e "   • ${BLUE}Tint2 Dock${NC}           - Dock inferior centrado estilo macOS (o9000)"
+echo -e "   • ${BLUE}Tint2 Dock & Stats${NC}   - Dock inferior con ventanas abiertas y stats en vivo"
 echo -e "   • ${BLUE}Rofi${NC}                 - Lanzador rápido de aplicaciones (Dave Davenport)"
 echo -e "   • ${BLUE}XFCE4 Terminal${NC}       - Emulador de terminal estilizado (XFCE Team)"
 echo -e "   • ${BLUE}PCManFM & Htop${NC}       - Gestor de archivos y monitor de procesos"
@@ -281,9 +281,9 @@ echo -e "  ${GREEN}[OK]${NC} Tema WhiteSurDark creado."
 echo ""
 
 # -----------------------------------------------------------------
-# PASO 5: Configurar Rofi (Slingshot Dark) y Tint2 (Dock inferior)
+# PASO 5: Configurar Rofi (Slingshot Dark), Tint2 (Dock LST) y Stats superiores
 # -----------------------------------------------------------------
-echo -e "${BOLD}[5/8] Configurando Rofi y dock inferior centrado (tint2)...${NC}"
+echo -e "${BOLD}[5/8] Configurando Rofi, dock inferior Tint2 (con apps abiertas) y stats...${NC}"
 mkdir -p "$HOME/.config/rofi" "$HOME/.config/tint2"
 
 cat << 'ROFI' > "$HOME/.config/rofi/slingshot.rasi"
@@ -377,6 +377,7 @@ element-text {
 }
 ROFI
 
+# Dock inferior estilo macOS usando tint2 con ventanas abiertas (LST) y detrás al maximizar
 cat << 'TINT2' > "$HOME/.config/tint2/tint2rc"
 rounded = 12
 border_width = 1
@@ -386,22 +387,35 @@ border_color = #3a3a3c 100
 
 rounded = 8
 border_width = 0
-background_color = #ffffff 18
+background_color = #ffffff 22
 border_color = #000000 0
 
-panel_items = L
+rounded = 8
+border_width = 1
+border_sides = B
+background_color = #ffffff 8
+border_color = #0a84ff 100
+
+panel_items = LST
 panel_size = 0 54
-panel_margin = 0 6
+panel_margin = 0 8
 panel_padding = 8 6 8
 panel_background_id = 1
 wm_menu = 0
 panel_dock = 1
 panel_position = bottom center horizontal
-panel_layer = top
+panel_layer = bottom
 panel_monitor = all
 strut_policy = none
 
-launcher_padding = 6 2 8
+separator = new
+separator_background_id = 0
+separator_color = #3a3a3c 100
+separator_style = line
+separator_size = 1
+separator_padding = 6 8
+
+launcher_padding = 4 2 6
 launcher_background_id = 0
 launcher_icon_background_id = 2
 launcher_icon_size = 38
@@ -409,8 +423,69 @@ launcher_icon_asb = 100 0 0
 launcher_icon_theme = WhiteSur
 launcher_item_app = /data/data/com.termux/files/usr/share/applications/xfce4-terminal.desktop
 launcher_item_app = /data/data/com.termux/files/usr/share/applications/pcmanfm.desktop
+
+taskbar_mode = single_desktop
+taskbar_padding = 2 0 4
+taskbar_background_id = 0
+taskbar_active_background_id = 0
+task_icon = 1
+task_text = 0
+task_centered = 1
+task_maximum_size = 46 42
+task_padding = 4 2 4
+task_icon_asb = 100 0 0
+task_active_icon_asb = 100 0 0
+task_iconified_icon_asb = 65 0 0
+task_background_id = 0
+task_active_background_id = 2
+task_iconified_background_id = 3
+mouse_left = toggle_iconify
+mouse_middle = close
+mouse_right = shade
 TINT2
-echo -e "  ${GREEN}[OK]${NC} Rofi y dock inferior tint2 configurados."
+
+# Script ligero de stats en vivo (RAM / Carga) para Termux
+cat << 'STATS_SH' > "$HOME/.fluxbox/sys_stats.sh"
+#!/data/data/com.termux/files/usr/bin/bash
+MEM=$(free -m 2>/dev/null | awk '/Mem:/ {printf "%d/%dMB", $3, $2}')
+LOAD=$(cut -d' ' -f1 /proc/loadavg 2>/dev/null || echo "0.0")
+echo "Load ${LOAD} | RAM ${MEM}"
+STATS_SH
+chmod +x "$HOME/.fluxbox/sys_stats.sh"
+
+cat << 'STATS_RC' > "$HOME/.config/tint2/stats.tint2rc"
+rounded = 0
+border_width = 0
+background_color = #1c1c1e 0
+border_color = #000000 0
+
+panel_items = E
+panel_size = 210 28
+panel_margin = 10 0
+panel_padding = 4 0 4
+panel_background_id = 1
+wm_menu = 0
+panel_dock = 0
+panel_position = top right horizontal
+panel_layer = bottom
+panel_monitor = all
+strut_policy = none
+
+execp = new
+execp_command = ~/.fluxbox/sys_stats.sh
+execp_interval = 4
+execp_has_icon = 0
+execp_cache_icon = 0
+execp_continuous = 0
+execp_markup = 0
+execp_lclick_command = xfce4-terminal -e htop
+execp_font = Inter 9
+execp_font_color = #e5e5ea 100
+execp_padding = 4 0
+execp_background_id = 0
+execp_centered = 0
+STATS_RC
+echo -e "  ${GREEN}[OK]${NC} Rofi, dock Tint2 (LST) y stats superiores configurados."
 echo ""
 
 # -----------------------------------------------------------------
@@ -430,6 +505,8 @@ set_init_key() {
 set_init_key "session.styleFile" "$HOME/.fluxbox/styles/WhiteSurDark/theme.cfg"
 set_init_key "session.screen0.toolbar.widthPercent" "100"
 set_init_key "session.screen0.toolbar.placement" "TopCenter"
+set_init_key "session.screen0.toolbar.layer" "Bottom"
+set_init_key "session.screen0.toolbar.maxOver" "true"
 set_init_key "session.screen0.toolbar.tools" "workspacename, iconbar, clock, iconbar, systemtray"
 set_init_key "session.screen0.iconbar.mode" "{static groups} (workspace=[current])"
 set_init_key "session.screen0.iconbar.usePixmap" "false"
@@ -543,6 +620,7 @@ else
   xsetroot -solid "#1e2736" &
 fi
 (sleep 1 && tint2) &
+(sleep 1 && tint2 -c "$HOME/.config/tint2/stats.tint2rc") &
 exec dbus-launch --exit-with-session startfluxbox
 VNC_START
 chmod +x "$HOME/.vnc/xstartup"
@@ -559,6 +637,7 @@ else
   xsetroot -solid "#1e2736" &
 fi
 (sleep 1 && tint2) &
+(sleep 1 && tint2 -c "$HOME/.config/tint2/stats.tint2rc") &
 dbus-launch --exit-with-session startfluxbox &
 echo "Escritorio iniciado en Termux:X11 (:0). Abre la app Termux:X11 en Android."
 BIN_X11
