@@ -397,13 +397,13 @@ background_color = #ffffff 8
 border_color = #0a84ff 100
 
 panel_items = LST
-panel_size = 0 54
+panel_size = 640 54
 panel_shrink = 1
 panel_margin = 0 8
 panel_padding = 8 6 8
 panel_background_id = 1
 wm_menu = 0
-panel_dock = 1
+panel_dock = 0
 panel_position = bottom center horizontal
 panel_layer = bottom
 panel_monitor = all
@@ -432,7 +432,7 @@ taskbar_background_id = 0
 taskbar_active_background_id = 0
 task_icon = 1
 task_text = 0
-task_centered = 1
+task_centered = 0
 task_maximum_size = 44 42
 task_padding = 4 2 4
 task_icon_asb = 100 0 0
@@ -458,14 +458,14 @@ chmod +x "$HOME/.fluxbox/sys_stats.sh"
 cat << 'STATS_RC' > "$HOME/.config/tint2/stats.tint2rc"
 rounded = 0
 border_width = 0
-background_color = #1c1c1e 0
+background_color = #1c1c1e 100
 border_color = #000000 0
 
 panel_items = E
-panel_size = 0 28
-panel_shrink = 1
+panel_size = 210 28
+panel_shrink = 0
 panel_margin = 10 0
-panel_padding = 4 0 4
+panel_padding = 6 0 6
 panel_background_id = 1
 wm_menu = 0
 panel_dock = 0
@@ -484,9 +484,9 @@ execp_markup = 0
 execp_lclick_command = xfce4-terminal -e htop
 execp_font = Inter 9
 execp_font_color = #e5e5ea 100
-execp_padding = 4 0
+execp_padding = 2 0
 execp_background_id = 0
-execp_centered = 0
+execp_centered = 1
 STATS_RC
 echo -e "  ${GREEN}[OK]${NC} Rofi, dock Tint2 adaptable al contenido (LST) y stats listos."
 echo ""

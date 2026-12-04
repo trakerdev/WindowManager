@@ -18,7 +18,7 @@ Desarrollado por **[Traker (`@trakerdev`)](https://trakerdev.github.io/)**.
 
 ## Características principales
 
-* **Estética WhiteSur Dark nativa:** Barra superior oscura (`#1c1c1e`) estilo macOS/Wingpanel con acceso **Aplicaciones** a la izquierda, reloj centrado, métricas del sistema en vivo (`CPU`, `RAM`, `°C`) y bandeja del sistema a la derecha.
+* **Estética WhiteSur Dark nativa:** Barra superior oscura (`#1c1c1e`) estilo macOS/Wingpanel con acceso **Aplicaciones** a la izquierda, reloj centrado, métricas del sistema en vivo (`CPU`, `RAM`, `°C`) integradas con fondo sólido continuo y bandeja del sistema a la derecha.
 * **Botones de ventana circulares XPM (24×24 px):** Botones tipo semáforo (`Minimizar`, `Maximizar`, `Cerrar`) agrupados a la derecha sin repetición de mosaico ni fondos negros en sesiones sin compositor 3D.
 * **Dock inferior compacto y adaptable al contenido con Tint2 (`LST`):** Se ajusta dinámicamente al ancho de las aplicaciones ancladas más las ventanas abiertas/minimizadas (sin ocupar el 100 % de la pantalla); tanto la barra superior como el dock quedan detrás al maximizar ventanas.
 * **Tema GTK e iconos oficiales:** Descarga e instala automáticamente [WhiteSur-gtk-theme](https://github.com/vinceliuice/WhiteSur-gtk-theme) y [WhiteSur-icon-theme](https://github.com/vinceliuice/WhiteSur-icon-theme).
