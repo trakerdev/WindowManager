@@ -28,7 +28,7 @@ echo -e "${BOLD}  Componentes y créditos de software incluido:${NC}"
 echo -e "   • ${BLUE}Fluxbox${NC}              - Gestor de ventanas ultraligero (fluxbox.org)"
 echo -e "   • ${BLUE}xRDP${NC}                 - Servidor de escritorio remoto RDP (neutrinolabs)"
 echo -e "   • ${BLUE}WhiteSur GTK & Icons${NC} - Tema e iconos estilo macOS por vinceliuice"
-echo -e "   • ${BLUE}Tint2 Dock & Stats${NC}   - Dock inferior con ventanas abiertas y stats en vivo"
+echo -e "   • ${BLUE}Tint2 Dock & Stats${NC}   - Dock compacto adaptable al contenido y stats en vivo"
 echo -e "   • ${BLUE}Rofi${NC}                 - Lanzador rápido de aplicaciones (Dave Davenport)"
 echo -e "   • ${BLUE}XFCE4 Terminal${NC}       - Emulador de terminal estilizado (XFCE Team)"
 echo -e "   • ${BLUE}PCManFM & LXTask${NC}     - Gestor de archivos y monitor de procesos (LXDE)"
@@ -239,7 +239,7 @@ window.justify: center
 window.borderWidth: 1
 window.borderColor: #3a3a3c
 window.bevelWidth: 0
-window.roundCorners: TopLeft TopRight
+window.roundCorners: None
 
 window.title.focus: flat
 window.title.focus.color: #2c2c2e
@@ -407,8 +407,10 @@ set_init_key() {
 set_init_key "session.styleFile" "$HOME/.fluxbox/styles/WhiteSurDark/theme.cfg"
 set_init_key "session.screen0.toolbar.widthPercent" "100"
 set_init_key "session.screen0.toolbar.placement" "TopCenter"
-set_init_key "session.screen0.toolbar.layer" "Bottom"
+set_init_key "session.screen0.toolbar.layer" "Desktop"
 set_init_key "session.screen0.toolbar.maxOver" "true"
+set_init_key "session.screen0.fullMaximization" "false"
+set_init_key "session.screen0.maxIgnoreIncrement" "true"
 set_init_key "session.screen0.toolbar.tools" "workspacename, iconbar, clock, iconbar, systemtray"
 set_init_key "session.screen0.iconbar.mode" "{static groups} (workspace=[current])"
 set_init_key "session.screen0.iconbar.usePixmap" "false"
@@ -473,7 +475,7 @@ cat << MENU > "$HOME/.fluxbox/menu"
       [exit] (Cerrar sesión)
 [end]
 MENU
-echo -e "  ${GREEN}[OK]${NC} Barra superior arriba (TopCenter), detrás al maximizar y atajos listos."
+echo -e "  ${GREEN}[OK]${NC} Barra superior arriba (TopCenter), detrás al maximizar sin ocultar ventanas."
 echo ""
 
 # -----------------------------------------------------------------
@@ -511,12 +513,12 @@ echo -e "  ${GREEN}[OK]${NC} Terminal configurada con tipografía Fira Code y te
 echo ""
 
 # -----------------------------------------------------------------
-# PASO 8: Configuración de Tint2 Dock (con apps abiertas), Stats, GTK y Psensor
+# PASO 8: Configuración de Tint2 Dock (compacto al contenido + apps abiertas), Stats, GTK y Psensor
 # -----------------------------------------------------------------
-echo -e "${BOLD}[8/9] Configurando dock inferior Tint2 (LST), stats superiores, GTK y Psensor...${NC}"
+echo -e "${BOLD}[8/9] Configurando dock inferior Tint2 (compacto LST), stats superiores, GTK y Psensor...${NC}"
 mkdir -p "$HOME/.config/tint2"
 
-# Dock inferior centrado con apps ancladas (L) + separador (S) + ventanas abiertas (T)
+# Dock inferior compacto: se ajusta automáticamente al ancho de los iconos anclados + ventanas abiertas
 cat << 'TINT2' > "$HOME/.config/tint2/tint2rc"
 # Fondo 1: Dock oscuro redondeado estilo WhiteSur Dark
 rounded = 12
@@ -538,9 +540,10 @@ border_sides = B
 background_color = #ffffff 8
 border_color = #0a84ff 100
 
-# Panel inferior centrado: Anclados (L) + Separador (S) + Ventanas abiertas (T)
+# Panel inferior centrado y compacto (autoadaptable al contenido, sin ocupar 100%)
 panel_items = LST
 panel_size = 0 54
+panel_shrink = 1
 panel_margin = 0 8
 panel_padding = 8 6 8
 panel_background_id = 1
@@ -570,15 +573,16 @@ launcher_item_app = /usr/share/applications/xfce4-terminal.desktop
 launcher_item_app = /usr/share/applications/pcmanfm.desktop
 launcher_item_app = /usr/share/applications/lxtask.desktop
 
-# Barra de ventanas abiertas y minimizadas (solo iconos)
+# Barra de ventanas abiertas y minimizadas (compacta, solo iconos)
 taskbar_mode = single_desktop
+taskbar_distribute_size = 0
 taskbar_padding = 2 0 4
 taskbar_background_id = 0
 taskbar_active_background_id = 0
 task_icon = 1
 task_text = 0
 task_centered = 1
-task_maximum_size = 46 42
+task_maximum_size = 44 42
 task_padding = 4 2 4
 task_icon_asb = 100 0 0
 task_active_icon_asb = 100 0 0
@@ -614,7 +618,8 @@ background_color = #1c1c1e 0
 border_color = #000000 0
 
 panel_items = E
-panel_size = 250 28
+panel_size = 0 28
+panel_shrink = 1
 panel_margin = 34 0
 panel_padding = 4 0 4
 panel_background_id = 1
@@ -665,7 +670,7 @@ cat << 'PSENSOR' > "$HOME/.psensor/psensor.cfg"
 hide_on_startup=1
 enable_systray=1
 PSENSOR
-echo -e "  ${GREEN}[OK]${NC} Dock Tint2 con ventanas abiertas, stats en vivo, GTK y Psensor configurados."
+echo -e "  ${GREEN}[OK]${NC} Dock Tint2 adaptable al contenido, stats en vivo, GTK y Psensor listos."
 echo ""
 
 # -----------------------------------------------------------------

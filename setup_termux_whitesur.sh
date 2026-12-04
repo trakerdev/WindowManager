@@ -27,7 +27,7 @@ echo -e "   • ${BLUE}Termux X11 Repo${NC}      - Entorno gráfico X11 nativo p
 echo -e "   • ${BLUE}Fluxbox${NC}              - Gestor de ventanas ultraligero (fluxbox.org)"
 echo -e "   • ${BLUE}TigerVNC & Termux:X11${NC}- Servidores de pantalla local y remota"
 echo -e "   • ${BLUE}WhiteSur GTK & Icons${NC} - Tema e iconos estilo macOS por vinceliuice"
-echo -e "   • ${BLUE}Tint2 Dock & Stats${NC}   - Dock inferior con ventanas abiertas y stats en vivo"
+echo -e "   • ${BLUE}Tint2 Dock & Stats${NC}   - Dock compacto adaptable al contenido y stats en vivo"
 echo -e "   • ${BLUE}Rofi${NC}                 - Lanzador rápido de aplicaciones (Dave Davenport)"
 echo -e "   • ${BLUE}XFCE4 Terminal${NC}       - Emulador de terminal estilizado (XFCE Team)"
 echo -e "   • ${BLUE}PCManFM & Htop${NC}       - Gestor de archivos y monitor de procesos"
@@ -227,7 +227,7 @@ window.justify: center
 window.borderWidth: 1
 window.borderColor: #3a3a3c
 window.bevelWidth: 0
-window.roundCorners: TopLeft TopRight
+window.roundCorners: None
 
 window.title.focus: flat
 window.title.focus.color: #2c2c2e
@@ -281,9 +281,9 @@ echo -e "  ${GREEN}[OK]${NC} Tema WhiteSurDark creado."
 echo ""
 
 # -----------------------------------------------------------------
-# PASO 5: Configurar Rofi (Slingshot Dark), Tint2 (Dock LST) y Stats superiores
+# PASO 5: Configurar Rofi (Slingshot Dark), Tint2 (Dock compacto LST) y Stats superiores
 # -----------------------------------------------------------------
-echo -e "${BOLD}[5/8] Configurando Rofi, dock inferior Tint2 (con apps abiertas) y stats...${NC}"
+echo -e "${BOLD}[5/8] Configurando Rofi, dock inferior Tint2 (compacto LST) y stats...${NC}"
 mkdir -p "$HOME/.config/rofi" "$HOME/.config/tint2"
 
 cat << 'ROFI' > "$HOME/.config/rofi/slingshot.rasi"
@@ -377,7 +377,7 @@ element-text {
 }
 ROFI
 
-# Dock inferior estilo macOS usando tint2 con ventanas abiertas (LST) y detrás al maximizar
+# Dock inferior compacto estilo macOS usando tint2 con ventanas abiertas (LST)
 cat << 'TINT2' > "$HOME/.config/tint2/tint2rc"
 rounded = 12
 border_width = 1
@@ -398,6 +398,7 @@ border_color = #0a84ff 100
 
 panel_items = LST
 panel_size = 0 54
+panel_shrink = 1
 panel_margin = 0 8
 panel_padding = 8 6 8
 panel_background_id = 1
@@ -425,13 +426,14 @@ launcher_item_app = /data/data/com.termux/files/usr/share/applications/xfce4-ter
 launcher_item_app = /data/data/com.termux/files/usr/share/applications/pcmanfm.desktop
 
 taskbar_mode = single_desktop
+taskbar_distribute_size = 0
 taskbar_padding = 2 0 4
 taskbar_background_id = 0
 taskbar_active_background_id = 0
 task_icon = 1
 task_text = 0
 task_centered = 1
-task_maximum_size = 46 42
+task_maximum_size = 44 42
 task_padding = 4 2 4
 task_icon_asb = 100 0 0
 task_active_icon_asb = 100 0 0
@@ -460,7 +462,8 @@ background_color = #1c1c1e 0
 border_color = #000000 0
 
 panel_items = E
-panel_size = 210 28
+panel_size = 0 28
+panel_shrink = 1
 panel_margin = 10 0
 panel_padding = 4 0 4
 panel_background_id = 1
@@ -485,7 +488,7 @@ execp_padding = 4 0
 execp_background_id = 0
 execp_centered = 0
 STATS_RC
-echo -e "  ${GREEN}[OK]${NC} Rofi, dock Tint2 (LST) y stats superiores configurados."
+echo -e "  ${GREEN}[OK]${NC} Rofi, dock Tint2 adaptable al contenido (LST) y stats listos."
 echo ""
 
 # -----------------------------------------------------------------
@@ -505,8 +508,10 @@ set_init_key() {
 set_init_key "session.styleFile" "$HOME/.fluxbox/styles/WhiteSurDark/theme.cfg"
 set_init_key "session.screen0.toolbar.widthPercent" "100"
 set_init_key "session.screen0.toolbar.placement" "TopCenter"
-set_init_key "session.screen0.toolbar.layer" "Bottom"
+set_init_key "session.screen0.toolbar.layer" "Desktop"
 set_init_key "session.screen0.toolbar.maxOver" "true"
+set_init_key "session.screen0.fullMaximization" "false"
+set_init_key "session.screen0.maxIgnoreIncrement" "true"
 set_init_key "session.screen0.toolbar.tools" "workspacename, iconbar, clock, iconbar, systemtray"
 set_init_key "session.screen0.iconbar.mode" "{static groups} (workspace=[current])"
 set_init_key "session.screen0.iconbar.usePixmap" "false"
